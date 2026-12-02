@@ -111,7 +111,11 @@ abstract class Program {
       $mail->Port = $settings['port'];                                    // TCP port to connect to
       //Recipients
       $mail->setFrom($settings['user'], config('project')['name'] ?? null);
-      
+
+      if (isset($settings['reply-to'])) {
+        $mail->addReplyTo($settings['reply-to']);
+      }
+
       foreach (is_array($to) ? $to : [$to] as $addr) {
         $mail->addAddress($addr);     // Add a recipient
       }
