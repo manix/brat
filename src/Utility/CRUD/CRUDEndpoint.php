@@ -133,7 +133,9 @@ trait CRUDEndpoint {
   public final function getCRUDType() {
     if ($this->operation === null) {
       if ($this->getModel() === false) {
-        if (isset($_GET[$this->createKey])) {
+        // the create key tells a GET's create form from the list: a POST without a record always creates, with the
+        // create rules (without them it would save unvalidated)
+        if (isset($_GET[$this->createKey]) || program()->determineMethod() === 'post') {
           $this->operation = 'c';
         } else {
           $this->operation = 'l';
